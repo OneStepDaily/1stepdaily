@@ -4,12 +4,11 @@
    database that stores members, check-ins, recordings and photos).
    It is safe for them to be public: the "anon key" can only do
    what the rules in supabase-setup.sql allow.
-   Right now this uses the same Supabase project as IN & OUT
-   Pilates; all One Step Daily tables start with "osd_".
+   This is the One Step Daily Supabase project (its own account).
    ============================================================ */
 window.OSD_CONFIG = {
-  SUPABASE_URL: "https://xqwyvrdqcivlbdlvrhsx.supabase.co",
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhxd3l2cmRxY2l2bGJkbHZyaHN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMyNzEyNDQsImV4cCI6MjA5ODg0NzI0NH0.SzOyGtR4W5ULiFUWeS0Fvrv_5oiXnvrfpPaw3H6fd9U",
+  SUPABASE_URL: "https://rtgfoorgncogxzwchfuh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_9xDi1AWrLUCToJPLcnzDuQ_FyXynxZK",
   BUCKET: "osd-media",
   KEEP_DAYS: 7,                 // photos and recordings show for 7 days
   STORAGE_LIMIT_BYTES: 1073741824, // Supabase free plan: 1 GB

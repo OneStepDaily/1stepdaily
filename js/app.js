@@ -229,7 +229,7 @@
       var total = 0, files = 0;
       r.forEach(function (x) { (x.data || []).forEach(function (row) { total += Number(row.size) || 0; files++; }); });
       var limit = C.STORAGE_LIMIT_BYTES || 1073741824, pct = Math.min(100, total / limit * 100);
-      $("storageLine").textContent = "Storage (owner only): " + fmtBytes(total) + " of " + fmtBytes(limit) + " · " + files + " files · " + pct.toFixed(1) + "% (shared with other projects in this Supabase account)";
+      $("storageLine").textContent = "Storage (owner only): " + fmtBytes(total) + " of " + fmtBytes(limit) + " · " + files + " files · " + pct.toFixed(1) + "% ";
       var fill = $("storageFill"); fill.style.width = pct + "%";
       fill.className = "storage-fill" + (pct > 85 ? " hot" : pct > 60 ? " warm" : "");
       $("storage").hidden = false;
@@ -331,10 +331,12 @@
   /* ---------- uploads ---------- */
   function uploadWithProgress(path, blob, contentType, onProgress) {
     return new Promise(function (resolve, reject) {
-      var token = (state.session && state.session.access_token) || C.SUPABASE_ANON_KEY;
+      var token = state.session && state.session.access_token;
       var xhr = new XMLHttpRequest();
       xhr.open("POST", C.SUPABASE_URL + "/storage/v1/object/" + C.BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"));
-      xhr.setRequestHeader("Authorization", "Bearer " + token);
+      // Publishable keys go in the apikey header only; a Bearer token is sent only for a signed-in owner.
+      if (token) xhr.setRequestHeader("Authorization", "Bearer " + token);
+      else if (C.SUPABASE_ANON_KEY.indexOf("eyJ") === 0) xhr.setRequestHeader("Authorization", "Bearer " + C.SUPABASE_ANON_KEY);
       xhr.setRequestHeader("apikey", C.SUPABASE_ANON_KEY);
       xhr.setRequestHeader("Content-Type", contentType);
       xhr.setRequestHeader("x-upsert", "false");
