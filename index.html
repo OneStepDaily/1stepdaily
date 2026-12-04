@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Step Daily — A Bible Reading Challenge · 하루 한 걸음</title>
+<meta name="description" content="One Step Daily — a friend-group Bible reading challenge. Read one chapter aloud a day, Dec 4, 2026 – Apr 7, 2027. 하루 한 장, 소리 내어 읽는 125일 성경 읽기 챌린지.">
+<meta property="og:title" content="One Step Daily — A Bible Reading Challenge">
+<meta property="og:description" content="One step today. One step daily. 125 chapters, Dec 4 – Apr 7. 하루 한 걸음.">
+<meta property="og:image" content="https://1stepdaily.com/img/poster-en.jpg">
+<meta property="og:url" content="https://1stepdaily.com/">
+<meta name="theme-color" content="#F2EEE2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="setup-banner" id="setupBanner" hidden>The site isn't connected to its database yet — saving is turned off for now.</div>
+
+<div class="owner-bar" id="ownerBar" hidden>
+  <span>Signed in as owner · <b id="ownerEmail"></b></span>
+  <button type="button" id="ownerOut">Sign out</button>
+</div>
+
+<header>
+  <div class="nav">
+    <a class="wordmark" href="#top">One Step <span>Daily</span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#verse">Verse</a>
+      <a href="#plan">Plan</a>
+      <a href="#join">Join</a>
+      <a href="#listen">Recordings</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#principles">Principles</a>
+      <a href="#how">How it Works</a>
+      <a href="#languages">Languages</a>
+      <a href="#give">Give</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">A friend-group Bible reading challenge</div>
+      <h1>One step today.<br>One step <em>daily.</em></h1>
+      <div class="hero-message">
+        <p class="msg-en">God is seeking one true worshiper, and that one is you.</p>
+        <p class="msg-ko" lang="ko">하나님은 한 사람의 예배자를 찾으십니다. 당신이 바로 그 사람입니다.</p>
+        <p class="msg-ref" lang="ko">요한복음 4:23 · John 4:23</p>
+      </div>
+      <p class="lede">A quiet, steady way to stay in the Word — together. No pressure to finish, no shame for missing a day. Just friends, walking the same path, one page at a time.</p>
+      <div class="cta-row">
+        <a href="#join" class="btn btn-primary">Join the walk</a>
+        <a href="#plan" class="btn btn-ghost">Today's chapter</a>
+      </div>
+    </div>
+    <div class="path-art" aria-hidden="true">
+      <svg viewBox="0 0 360 220" fill="none">
+        <path class="path-line" d="M10,190 C 60,120 90,180 140,140 C 190,100 210,160 260,110 C 300,70 320,90 350,40"></path>
+        <circle class="path-dot" cx="10" cy="190" r="5"></circle>
+        <circle class="path-dot" cx="140" cy="140" r="5"></circle>
+        <circle class="path-dot" cx="210" cy="160" r="5"></circle>
+        <circle class="path-dot" cx="260" cy="110" r="5"></circle>
+        <circle class="path-dot" cx="350" cy="40" r="5"></circle>
+        <text class="path-label" x="0" y="208">day 1</text>
+        <text class="path-label" x="180" y="188">a season</text>
+        <text class="path-label" x="308" y="30">a life</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="verse-sec" id="verse">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Verse of the day · 오늘의 말씀</div>
+      <h2>One verse, written by hand</h2>
+      <p>Each day, one verse copied out slowly by hand — a small way to let the Word sink in.</p>
+      <p class="keep-note">Each photo stays on the site for 7 days, then it is cleared.</p>
+    </div>
+    <div class="verse-feature" id="verseFeature">
+      <div class="verse-empty">Loading today's verse…</div>
+    </div>
+
+    <div class="owner-panel" id="versePanel" hidden>
+      <h3 id="versePanelTitle">Add today's verse</h3>
+      <label for="verseRef">Verse reference</label>
+      <input type="text" id="verseRef" placeholder="e.g. Psalm 23:1 · 시편 23:1" maxlength="80">
+      <label for="verseText">Verse text (optional — shows next to the photo)</label>
+      <textarea id="verseText" rows="5" maxlength="1200" placeholder="The Lord is my shepherd; I shall not want."></textarea>
+      <label class="file-pick" for="verseFile">
+        <span class="file-btn">Choose photo</span>
+        <span class="file-name" id="verseFileName">No photo chosen</span>
+      </label>
+      <input type="file" id="verseFile" accept="image/*" hidden>
+      <img id="versePreview" class="verse-preview" alt="" hidden>
+      <button type="button" class="upload-btn" id="verseBtn">Post verse</button>
+      <button type="button" class="more-btn" id="verseCancel" hidden>Cancel editing</button>
+      <p class="form-msg dark" id="verseMsg" aria-live="polite"></p>
+    </div>
+
+    <div class="verse-archive-wrap" id="verseArchiveWrap" hidden>
+      <h3 class="feed-title">Earlier this week</h3>
+      <div class="verse-archive" id="verseArchive"></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan-sec" id="plan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The 125-day plan · 125일 읽기 계획</div>
+      <h2>One chapter a day, Dec 4 – Apr 7</h2>
+      <p>Ruth → Matthew → Jonah → Mark → Luke → John → Acts. 125 chapters, one a day, read aloud.<br><span lang="ko">룻기 → 마태복음 → 요나 → 마가복음 → 누가복음 → 요한복음 → 사도행전 — 하루 한 장, 소리 내어 읽어요.</span></p>
+    </div>
+    <div class="today-box" id="todayBox" hidden></div>
+    <div class="plan-list" id="planList">
+      <div class="plan-book" data-book="Ruth"><div class="tag">OT · 구약 · 4</div><h3>Ruth</h3><div class="kr">룻기</div><div class="when">Dec 4 – Dec 7</div></div>
+      <div class="plan-book" data-book="Matthew"><div class="tag">NT · 신약 · 28</div><h3>Matthew</h3><div class="kr">마태복음</div><div class="when">Dec 8 – Jan 4</div></div>
+      <div class="plan-book" data-book="Jonah"><div class="tag">OT · 구약 · 4</div><h3>Jonah</h3><div class="kr">요나</div><div class="when">Jan 5 – Jan 8</div></div>
+      <div class="plan-book" data-book="Mark"><div class="tag">NT · 신약 · 16</div><h3>Mark</h3><div class="kr">마가복음</div><div class="when">Jan 9 – Jan 24</div></div>
+      <div class="plan-book" data-book="Luke"><div class="tag">NT · 신약 · 24</div><h3>Luke</h3><div class="kr">누가복음</div><div class="when">Jan 25 – Feb 17</div></div>
+      <div class="plan-book" data-book="John"><div class="tag">NT · 신약 · 21</div><h3>John</h3><div class="kr">요한복음</div><div class="when">Feb 18 – Mar 10</div></div>
+      <div class="plan-book" data-book="Acts"><div class="tag">NT · 신약 · 28</div><h3>Acts</h3><div class="kr">사도행전</div><div class="when">Mar 11 – Apr 7</div></div>
+    </div>
+    <p class="plan-total">Already a steady reader? You may follow your own 125-chapter plan with the blank log. · <span lang="ko">이미 꾸준히 읽고 계신 분은 빈 읽기표로 나만의 125장 계획을 세워도 좋아요.</span></p>
+    <p class="plan-total"><b style="color:var(--ink)">Missed a day?</b> Catch up by reading 2–3 chapters a day — all 125 chapters by April 7. · <b style="color:var(--ink)" lang="ko">하루 빠졌나요?</b> <span lang="ko">하루 2~3장씩 읽어 따라잡아요. 125장 모두 4월 7일까지!</span></p>
+    <div class="log-row">
+      <div class="log-card">
+        <div class="eyebrow">Reading log · 읽기표</div>
+        <h3>Official 125-day log</h3>
+        <p>Every day's chapter and date, with a box to tick. Fill it on your phone or print it. · <span lang="ko">날짜와 장이 모두 적힌 공식 읽기표</span></p>
+        <a class="btn btn-primary" href="/files/One_Step_Daily_Reading_Log_125.pdf" download>Download PDF · 받기</a>
+      </div>
+      <div class="log-card">
+        <div class="eyebrow">Blank log · 빈 읽기표</div>
+        <h3>Make your own plan</h3>
+        <p>Day 1–125 with space for your own date and chapter. · <span lang="ko">날짜와 읽을 장을 직접 적는 나만의 읽기표</span></p>
+        <a class="btn btn-ghost" href="/files/One_Step_Daily_Reading_Log_Blank.pdf" download>Download PDF · 받기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Walk with us · 함께 걷기</div>
+      <h2>Join the walk</h2>
+      <p>Add your name — no account, no password, no app to download. Everyone who joins can see who's walking.<br><span lang="ko">이름만 적으면 바로 참여할 수 있어요. 계정이나 비밀번호가 필요 없어요.</span></p>
+    </div>
+
+    <div class="join-grid">
+      <div>
+        <div class="counter-box">
+          <div class="label">Total steps taken — all time</div>
+          <div class="count" id="totalSteps">—</div>
+        </div>
+
+        <form id="joinForm" autocomplete="on">
+          <input type="text" id="nameInput" name="name" placeholder="Your name · 이름" required maxlength="40" autocomplete="given-name">
+          <input type="text" id="noteInput" placeholder="What are you reading right now? (optional)" maxlength="80">
+          <input type="email" id="emailInput" placeholder="Email for updates (optional)" maxlength="80" autocomplete="email">
+          <select id="planInput" aria-label="Reading log">
+            <option value="official">Official 125-day log · 공식 읽기표</option>
+            <option value="own">My own log · 나만의 읽기표</option>
+          </select>
+          <button type="submit" class="join-btn">Join the walk · 참여하기</button>
+          <p class="form-msg" id="formMsg" aria-live="polite"></p>
+        </form>
+
+        <button type="button" class="youth-toggle" id="youthToggle" aria-expanded="false">Ages 11–19? Register with a parent ▾ · 11–19세는 부모님과 함께 등록</button>
+        <div class="youth-panel" id="youthPanel" hidden>
+          <p class="sub">A parent or guardian fills this out together with you. Finish all 125 chapters by April 7, 2027 to earn a $100 gift card. Questions? <a href="mailto:onestepdaily108@gmail.com">onestepdaily108@gmail.com</a></p>
+          <label for="youthName">Your first name</label>
+          <input type="text" id="youthName" maxlength="40">
+          <label for="youthAge">Your age</label>
+          <select id="youthAge">
+            <option value="">Select age</option>
+            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+            <option>16</option><option>17</option><option>18</option><option>19</option>
+          </select>
+          <label for="youthNote">What are you reading right now? (optional)</label>
+          <input type="text" id="youthNote" maxlength="80">
+          <label for="youthPlan">Reading log · 읽기표</label>
+          <select id="youthPlan">
+            <option value="official">Official 125-day log · 공식 읽기표</option>
+            <option value="own">My own log · 나만의 읽기표</option>
+          </select>
+          <label for="parentName">Parent / guardian name</label>
+          <input type="text" id="parentName" maxlength="60">
+          <label for="parentContact">Parent / guardian email or phone</label>
+          <input type="text" id="parentContact" maxlength="80">
+          <div class="consent-row">
+            <input type="checkbox" id="parentConsent">
+            <label for="parentConsent">As parent/guardian, I give permission for the member named above to join this Bible reading group, including having their first name and daily steps visible to other group members. (Age and parent details are seen only by the organizer.)</label>
+          </div>
+          <button type="button" class="join-btn" id="youthSubmit" style="width:100%;margin-top:16px" disabled>Register with permission</button>
+          <p class="form-msg" id="youthMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="checkin-card">
+          <h3>Took your step today? · 오늘 읽었나요?</h3>
+          <select id="checkinName" aria-label="Your name"><option value="">Choose your name · 이름 선택</option></select>
+          <button type="button" class="checkin-btn" id="checkinBtn">I took my step today ✓</button>
+          <p class="form-msg" id="checkinMsg" aria-live="polite"></p>
+          <p class="form-msg" style="font-size:.8rem">Uploading a recording below checks you in automatically. · 녹음을 올리면 자동으로 체크인돼요.</p>
+        </div>
+      </div>
+
+      <div class="roster">
+        <h3>Who's walking · 함께 걷는 사람들</h3>
+        <ul class="roster-list" id="rosterList"><li class="empty">Loading the roster…</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="listen">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Read aloud · 소리 내어 읽기</div>
+      <h2>Today's chapter, in your voice</h2>
+      <p>Read one chapter out loud, record it on your phone, and upload it here. Uploading also logs your step for the day.</p>
+      <p class="keep-note">Each recording stays on the site for 7 days, then the audio is cleared. Your name, chapter and steps are kept in the walk log.</p>
+    </div>
+    <div class="listen-grid">
+      <div class="upload-card">
+        <div class="howto">
+          <div><span class="howto-n">1</span> Record your chapter with your phone's voice recorder (iPhone: Voice Memos · Android: Recorder).</div>
+          <div><span class="howto-n">2</span> Come back here, pick your name and the chapter.</div>
+          <div><span class="howto-n">3</span> Tap <b>Choose recording</b>, select the file, then <b>Upload</b>.</div>
+        </div>
+        <label for="recName">Your name · 이름</label>
+        <select id="recName"><option value="">Join the walk first</option></select>
+        <label for="recChapter">Chapter you read · 읽은 장</label>
+        <input type="text" id="recChapter" placeholder="e.g. Ruth 1" maxlength="40">
+        <label class="file-pick" for="recFile">
+          <span class="file-btn">Choose recording · 녹음 고르기</span>
+          <span class="file-name" id="recFileName">No file chosen</span>
+        </label>
+        <input type="file" id="recFile" accept="audio/*,video/mp4,video/webm,video/3gpp,video/quicktime,.m4a,.mp3,.wav,.aac,.caf,.amr,.3gp,.ogg,.opus,.webm,.mp4,.mov,.flac" hidden>
+        <button type="button" class="upload-btn" id="uploadBtn">Upload · 올리기</button>
+        <div class="progress" id="recProgress" hidden><div class="progress-bar" id="recProgressBar"></div></div>
+        <p class="form-msg dark" id="recMsg" aria-live="polite"></p>
+      </div>
+      <div>
+        <h3 class="feed-title">Recent readings · 최근 녹음</h3>
+        <ul class="feed" id="recFeed"><li class="feed-empty">Loading…</li></ul>
+        <button type="button" class="more-btn" id="moreBtn" hidden>Show more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Members' gallery · 멤버 갤러리</div>
+      <h2>Verses you wrote by hand</h2>
+      <p>Wrote today's verse in your notebook? Snap a photo and share it with the group.<br><span lang="ko">오늘 손으로 적은 말씀을 사진으로 찍어 함께 나눠요.</span></p>
+      <p class="keep-note">Photos stay in the gallery for 7 days. · 사진은 7일 동안 보여요.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="upload-card">
+        <label for="gName">Your name · 이름</label>
+        <select id="gName"><option value="">Join the walk first</option></select>
+        <label for="gRef">Verse · 말씀 구절</label>
+        <input type="text" id="gRef" placeholder="e.g. Ruth 1:16 · 룻기 1:16" maxlength="60">
+        <label for="gNote">A short note (optional) · 한마디 (선택)</label>
+        <textarea id="gNote" rows="2" maxlength="200" placeholder="What stayed with you today?"></textarea>
+        <label class="file-pick" for="gFile">
+          <span class="file-btn">Choose photo · 사진 고르기</span>
+          <span class="file-name" id="gFileName">No photo chosen</span>
+        </label>
+        <input type="file" id="gFile" accept="image/*" hidden>
+        <img id="gPreview" class="verse-preview" alt="" hidden>
+        <button type="button" class="upload-btn" id="gBtn">Share to gallery · 올리기</button>
+        <p class="form-msg dark" id="gMsg" aria-live="polite"></p>
+      </div>
+      <div>
+        <h3 class="feed-title">This week's verses · 이번 주</h3>
+        <div class="g-wall" id="gWall"><div class="g-empty">Loading…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="principles" id="principles">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we believe</div>
+      <h2>Six things this group holds onto</h2>
+      <p>Not rules — reminders. The kind of thing you post on the wall so you remember why you started.</p>
+    </div>
+    <div class="principle-list">
+      <div class="principle"><div class="verse-num">i.</div><div><h3>Consistency over intensity</h3><p>Showing up daily matters more than reading a lot at once. Small, steady habits build lasting faith.</p></div></div>
+      <div class="principle"><div class="verse-num">ii.</div><div><h3>Community over solo struggle</h3><p>Reading together, checking in, and encouraging each other keeps everyone going when motivation dips.</p></div></div>
+      <div class="principle"><div class="verse-num">iii.</div><div><h3>Grace over guilt</h3><p>Missing a day isn't failure. You can pick the challenge back up anytime — there's no falling behind here.</p></div></div>
+      <div class="principle"><div class="verse-num">iv.</div><div><h3>Depth over completion</h3><p>The goal isn't just finishing a plan — it's actually sitting with the Word and letting it sit with you.</p></div></div>
+      <div class="principle"><div class="verse-num">v.</div><div><h3>Seasons, not sprints</h3><p>We track daily, but we celebrate weekly, monthly, and yearly — because this is a lifetime rhythm, not a 30-day challenge.</p></div></div>
+      <div class="principle"><div class="verse-num">vi.</div><div><h3>Personal pace, shared journey</h3><p>Read your own translation, on your own schedule — but share the same milestones and encouragement as the group.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The rhythm</div>
+      <h2>One habit, five ways to see it</h2>
+      <p>The same daily step, viewed at different distances. That's the whole idea.</p>
+    </div>
+    <div class="rhythm-row">
+      <div class="rhythm-step"><div class="rhythm-dot"></div><h3>Daily</h3><p>A chapter, read aloud.</p></div>
+      <div class="rhythm-step"><div class="rhythm-dot"></div><h3>Weekly</h3><p>A check-in with the group.</p></div>
+      <div class="rhythm-step"><div class="rhythm-dot"></div><h3>Monthly</h3><p>Look back — what's stayed with you?</p></div>
+      <div class="rhythm-step"><div class="rhythm-dot"></div><h3>Yearly</h3><p>A full season of steady steps.</p></div>
+      <div class="rhythm-step lifetime"><div class="rhythm-dot"></div><h3>Lifetime</h3><p>The walk keeps going.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="principles" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Getting started · 시작하기</div>
+      <h2>How it works</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-num">01</div><h3>Join the group</h3><p>Add your name above. No account, no app — just you and your Bible. · <span lang="ko">이름만 적으면 끝!</span></p></div>
+      <div class="step-card"><div class="step-num">02</div><h3>Read one chapter aloud</h3><p>Follow the 125-day plan and record yourself reading today's chapter. · <span lang="ko">오늘의 한 장을 소리 내어 읽고 녹음해요.</span></p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Upload &amp; check in</h3><p>Upload your recording — that logs your step. Or just tap "I took my step today". · <span lang="ko">녹음을 올리면 체크인 완료!</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="poster-sec" id="posters">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Invite a friend · 포스터 나누기</div>
+      <h2>Share the grand opening</h2>
+      <p>Save a poster and send it to a friend, or post it on Facebook and Instagram.<br><span lang="ko">포스터를 저장해서 친구에게 보내거나 Facebook·Instagram에 올려 주세요.</span></p>
+    </div>
+    <div class="poster-grid">
+      <div class="poster-card">
+        <img src="/img/poster-en.jpg" alt="One Step Daily grand opening poster in English — Friday, December 4, 2026" loading="lazy" width="1080" height="1350">
+        <a class="btn btn-primary" href="/img/poster-en.jpg" download="One_Step_Daily_Poster_English.jpg">Save English poster</a>
+      </div>
+      <div class="poster-card">
+        <img src="/img/poster-ko.jpg" alt="One Step Daily 그랜드 오픈 포스터 (한국어) — 2026년 12월 4일 금요일" loading="lazy" width="1080" height="1350">
+        <a class="btn btn-primary" href="/img/poster-ko.jpg" download="One_Step_Daily_Poster_Korean.jpg">한국어 포스터 저장</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lang-sec" id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Read in your language · 다른 언어로 읽기</div>
+      <h2>Same plan, your language</h2>
+      <p>Want to read in another language? Join a BAND group. Same 125-day plan, same dates (Dec 4 – Apr 7) — post your daily recording in the BAND.<br><span lang="ko">다른 언어로 읽고 싶으신가요? BAND 모임에 들어오세요. 같은 125일 계획, 같은 날짜로 함께 읽고, 매일 녹음을 밴드에 올려요.</span></p>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <h3>Korean</h3>
+        <div class="native" lang="ko">한국어 · 하루 한걸음</div>
+        <p>Leader · 리더: Euna 은아</p>
+        <a class="btn btn-primary" href="https://band.us/n/aba50dN75ev19" target="_blank" rel="noopener">Join on BAND · 밴드 가입</a>
+        <p class="lang-code">Invite code · 초대 코드: <b>R96-4X1-KD</b></p>
+      </div>
+      <div class="lang-card soon">
+        <h3>Polish</h3>
+        <div class="native" lang="pl">Polski</div>
+        <p>Leader · 리더: Aga 아가</p>
+        <span class="soon-tag">Coming soon · Wkrótce · 곧 열려요</span>
+      </div>
+      <div class="lang-card soon">
+        <h3>Spanish</h3>
+        <div class="native" lang="es">Español</div>
+        <p>Leader · 리더: Sabina 사비나</p>
+        <span class="soon-tag">Coming soon · Muy pronto · 곧 열려요</span>
+      </div>
+    </div>
+    <p class="lang-note"><b style="color:var(--ink)">Ages 11–19:</b> BAND readers can earn the $100 gift card too — your recordings in the BAND are your proof. · <b style="color:var(--ink)" lang="ko">11–19세</b> <span lang="ko">밴드 회원도 $100 기프트카드를 받을 수 있어요. 밴드에 올린 녹음이 완주 기록이 돼요.</span></p>
+  </div>
+</section>
+
+<section class="give-sec" id="give">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Give · 후원</div>
+      <h2>Sponsor a young reader</h2>
+      <p>Young readers ages 11–19 who finish the 125-day plan by April 7, 2027 receive a $100 gift card. Grown-ups can help with $20–$50 a month — and read along.<br><span lang="ko">2027년 4월 7일까지 125일을 완주한 11–19세 청소년에게 $100 기프트카드를 드려요. 어른들은 매달 $20–$50로 청소년 한 명을 응원하고, 함께 읽어 주세요.</span></p>
+    </div>
+    <div class="give-card">
+      <img src="/img/venmo-qr.png" alt="Venmo QR code for @FirstHisKingdom" width="200" height="200">
+      <div class="give-text">
+        <div class="eyebrow">Venmo</div>
+        <div class="give-handle">@FirstHisKingdom</div>
+        <p>Scan the code with your phone camera, or open Venmo and search @FirstHisKingdom. · <span lang="ko">휴대폰 카메라로 QR을 스캔하거나 Venmo에서 @FirstHisKingdom을 찾아 주세요.</span></p>
+        <a class="btn btn-primary" href="https://venmo.com/u/FirstHisKingdom" target="_blank" rel="noopener">Open Venmo · 후원하기</a>
+        <p style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)"><b style="color:var(--ink)">Giving from Korea?</b> Email us at <a href="mailto:onestepdaily108@gmail.com" style="color:var(--gold-deep)">onestepdaily108@gmail.com</a>.<br><b style="color:var(--ink)" lang="ko">한국에서 후원하실 분</b><span lang="ko">은 이메일(<a href="mailto:onestepdaily108@gmail.com" style="color:var(--gold-deep)">onestepdaily108@gmail.com</a>)로 연락 주세요.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote">"Blessed is he who reads and those who hear the words of the prophecy, and keep the things that are written in it, for the time is at hand."</p>
+    <p class="sign">One Step Daily — Revelation 1:3</p>
+    <div class="founder-note">
+      <p class="founder">Founder: Euna Choi Miller</p>
+      <p class="founder-en">Euna reads one chapter aloud and writes one verse by hand every day, and shares it with friends in America and family in Korea — to lead them to Jesus. This is her invitation to walk with her.</p>
+      <p class="founder-ko" lang="ko">저는 매일 한 장을 소리 내어 읽고 한 구절을 손으로 쓰며, 미국의 친구들과 한국의 가족에게 나눕니다. 그들을 예수님께 인도하기 위해서입니다. 하루 한 걸음, 이 길을 저와 함께 걸어 주세요.</p>
+    </div>
+    <p class="contact">Questions? <a href="mailto:onestepdaily108@gmail.com">onestepdaily108@gmail.com</a></p>
+    <div class="storage" id="storage" hidden>
+      <div class="storage-line" id="storageLine"></div>
+      <div class="storage-bar"><div class="storage-fill" id="storageFill"></div></div>
+    </div>
+    <button type="button" class="owner-link" id="ownerLink">Owner sign-in</button>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="modal-box" id="loginForm">
+    <h3 id="loginTitle">Owner sign-in</h3>
+    <label for="loginEmail">Email</label>
+    <input type="email" id="loginEmail" autocomplete="username" required>
+    <label for="loginPass">Password</label>
+    <input type="password" id="loginPass" autocomplete="current-password" required>
+    <div class="modal-actions">
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <button type="button" class="btn btn-ghost" id="loginCancel">Cancel</button>
+    </div>
+    <p class="form-msg dark" id="loginMsg" aria-live="polite"></p>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

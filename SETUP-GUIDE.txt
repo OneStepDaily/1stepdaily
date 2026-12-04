@@ -1,0 +1,119 @@
+========================================================
+  ONE STEP DAILY (1stepdaily.com) — PLAIN-ENGLISH SETUP
+  Same setup as inandoutpilates.com:
+  GitHub (the files) → Vercel (hosting) → Supabase (data)
+========================================================
+
+WHAT CHANGES FOR MEMBERS
+  • No Claude account and no email invite anymore.
+  • Anyone opens 1stepdaily.com, types their name, and is in.
+  • Check in, upload a recording, share a gallery photo —
+    all with just their name.
+  • Youth (11–19) register with a parent; age and parent
+    details are visible only to Euna (signed in as owner).
+
+WHAT CHANGES FOR EUNA (OWNER)
+  • Scroll to the very bottom → "Owner sign-in".
+  • Signed in, you can: post today's verse (photo + text),
+    edit a verse, remove recordings/photos/verses, see
+    storage, and the 7-day cleanup runs automatically.
+  • Open the site signed in about once a day so the 7-day
+    cleanup keeps storage small (same as before).
+
+
+--------------------------------------------------------
+STEP 1 — SUPABASE (database)   ~5 minutes
+--------------------------------------------------------
+  This uses the SAME Supabase project as IN & OUT Pilates
+  (free plan only allows 2 projects). Every One Step Daily
+  table starts with "osd_", so nothing mixes with Pilates.
+
+  1. supabase.com → sign in → open the IN & OUT Pilates project.
+  2. Left menu → "SQL Editor" → "New query".
+  3. Open supabase-setup.sql (in this folder), copy ALL of it,
+     paste, click "Run". You should see "Success".
+     (It also moves over the members, steps, verses, gallery
+      and recordings from the Claude site.)
+  4. Owner login:
+       Left menu → Authentication → Users → "Add user"
+       → "Create new user"
+       Email:    onestepdaily108@gmail.com
+       Password: (make one up and save it)
+       Tick "Auto Confirm User" → Create.
+     The owner list already includes onestepdaily108@gmail.com,
+     inandoutpilates@gmail.com and eunamiller1203@gmail.com.
+     If Euna already signs in to the Pilates admin with one of
+     those, that same login works here too.
+
+
+--------------------------------------------------------
+STEP 2 — GITHUB (the files)   ~2 minutes
+--------------------------------------------------------
+  1. github.com → signed in as shawnwolfe25 → "+" → New repository
+  2. Name: 1stepdaily   ·   Public   ·   do NOT add a README
+  3. Create. Then tell Claude "repo is ready" — Claude pushes
+     the files into it.
+
+
+--------------------------------------------------------
+STEP 3 — VERCEL (hosting)   ~3 minutes
+--------------------------------------------------------
+  1. vercel.com → sign in (same account as inandoutpilates.com)
+  2. "Add New…" → "Project" → Import "1stepdaily"
+  3. Framework: "Other". No build command. Click "Deploy".
+  4. You get a test address like 1stepdaily.vercel.app —
+     open it on your phone and try it (Step 5 checklist).
+
+
+--------------------------------------------------------
+STEP 4 — POINT 1stepdaily.com AT VERCEL   ~10 minutes
+--------------------------------------------------------
+  Right now Squarespace FORWARDS 1stepdaily.com to the Claude
+  page. We switch that off and point the domain at Vercel.
+
+  A. In Vercel: Project → Settings → Domains → add
+       1stepdaily.com      and      www.1stepdaily.com
+     Vercel shows the DNS records it wants (usually):
+       A      @     76.76.21.21
+       CNAME  www   cname.vercel-dns.com
+     (Use exactly what Vercel shows if it's different.)
+
+  B. In Squarespace: Settings → Domains → 1stepdaily.com
+       1. Remove the domain forwarding to claude.ai.
+       2. DNS settings → delete any old A / CNAME records for
+          @ and www that Squarespace added (keep MX/email ones).
+       3. Add the two records from Vercel.
+
+  C. Wait 5–60 minutes. Vercel's Domains page turns green
+     ("Valid Configuration") and HTTPS is set up by itself.
+
+
+--------------------------------------------------------
+STEP 5 — TEST CHECKLIST (on a phone, not signed in)
+--------------------------------------------------------
+  [ ] Home page shows today's verse (Galatians 2:20, Dec 3)
+  [ ] Plan section shows "Day 1 · Ruth 1" on Dec 4
+  [ ] Join with a test name → appears in "Who's walking"
+  [ ] Check in → step count goes up
+  [ ] Upload a short Voice Memo → shows in "Recent readings"
+      and plays
+  [ ] Share a gallery photo → shows in the gallery
+  [ ] Owner sign-in (bottom of page) → post a verse
+  [ ] As owner, remove the test recording / photo
+      (Remove the test member in Supabase → Table Editor →
+       osd_members, if you want.)
+
+
+--------------------------------------------------------
+GOOD TO KNOW
+--------------------------------------------------------
+  • Storage: Supabase free plan = 1 GB, shared with Pilates.
+    With the 7-day rule, ~1.6 MB per recording → room for
+    roughly 80 daily readers. The owner storage bar shows it.
+  • Free Supabase projects pause after 7 days with no visits —
+    with daily readers that won't happen.
+  • Anyone with the link can join and post (no invite). If
+    spam ever shows up, Euna can remove it as owner, and we
+    can add a simple anti-bot check (like the Pilates site).
+  • The old Claude page still works as a backup; members
+    should use 1stepdaily.com from now on.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://1stepdaily.com/sitemap.xml
