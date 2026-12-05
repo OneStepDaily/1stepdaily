@@ -124,10 +124,12 @@
       fetchAll(function () { return sb.from("osd_checkins").select("name,day").order("id", { ascending: true }); }),
       sb.from("osd_recordings").select("*").gte("day", cut).eq("removed", false).order("created_at", { ascending: false }).limit(300),
       sb.from("osd_verses").select("*").order("day", { ascending: false }).order("created_at", { ascending: false }).limit(10),
-      sb.from("osd_gallery").select("*").gte("day", cut).eq("removed", false).order("created_at", { ascending: false }).limit(200)
+      sb.from("osd_gallery").select("*").gte("day", cut).eq("removed", false).order("created_at", { ascending: false }).limit(200),
+      sb.from("osd_pages").select("*").order("created_at", { ascending: false }).limit(2000)
     ]);
     state.members = r[0]; state.checkins = r[1];
     state.recordings = r[2].data || []; state.verses = r[3].data || []; state.gallery = r[4].data || [];
+    state.pages = r[5].error ? [] : (r[5].data || []); // photo check-ins ("reading along"); [] until add-photo-checkins.sql is run
     render();
   }
   async function refresh() {
@@ -136,7 +138,7 @@
 
   /* ---------- rendering ---------- */
   function render() {
-    renderRoster(); renderNameSelects(); renderRecordings(); renderVerses(); renderGallery();
+    renderRoster(); renderNameSelects(); renderRecordings(); renderVerses(); renderGallery(); renderPages();
     if (state.owner) renderStorage();
   }
   function renderRoster() {
@@ -145,6 +147,8 @@
     if (!state.members.length) { list.innerHTML = '<li class="empty">No one has joined yet — be the first.</li>'; return; }
     var counts = {}, today = {}, tk = todayKey();
     state.checkins.forEach(function (c) { counts[c.name] = (counts[c.name] || 0) + 1; if (c.day === tk) today[c.name] = true; });
+    var pgDays = {}, pgToday = {};
+    (state.pages || []).forEach(function (p) { pgDays[p.name] = pgDays[p.name] || {}; pgDays[p.name][p.day] = true; if (p.day === tk) pgToday[p.name] = true; });
     list.innerHTML = state.members.map(function (m) {
       var extra = "";
       if (state.owner && m.is_youth) extra = '<div class="note">Age ' + esc(m.age) + " · Parent: " + esc(m.parent_name) + " · " + esc(m.parent_contact) + "</div>";
@@ -153,8 +157,9 @@
         (m.is_youth ? '<span class="badge-youth">YOUTH</span>' : "") +
         (m.plan === "own" ? '<span class="badge-plan">OWN LOG</span>' : "") +
         (m.note ? '<div class="note">' + esc(m.note) + "</div>" : "") + extra +
-        '</div><span class="badge">' + (today[m.name] ? '<span class="today-dot">✓ today</span><br>' : "") +
-        (counts[m.name] || 0) + " step" + ((counts[m.name] || 0) === 1 ? "" : "s") + "</span></li>";
+        '</div><span class="badge">' + (today[m.name] ? '<span class="today-dot">✓ today</span><br>' : (pgToday[m.name] ? '<span class="reading-dot">📖 reading along</span><br>' : "")) +
+        (counts[m.name] || 0) + " step" + ((counts[m.name] || 0) === 1 ? "" : "s") +
+        (pgDays[m.name] ? '<br><span class="reading-dot">📖 ' + Object.keys(pgDays[m.name]).length + " photo day" + (Object.keys(pgDays[m.name]).length === 1 ? "" : "s") + "</span>" : "") + "</span></li>";
     }).join("");
   }
   function renderNameSelects() {
@@ -207,6 +212,17 @@
         (state.owner ? '<div><button type="button" class="owner-x" data-edit="' + v.id + '">Edit</button>' + ownerX("verse", v.id) + "</div>" : "") + "</div>";
     }).join("");
   }
+  function renderPages() {
+    var feed = $("pgFeed"); if (!feed) return;
+    var cut = cutoffKey();
+    var items = (state.pages || []).filter(function (p) { return !p.removed && p.path && p.day >= cut; }).slice(0, 24);
+    feed.innerHTML = items.map(function (p) {
+      var cap = p.name + " · " + p.chapter + " · " + fmtDay(p.day);
+      return '<li><button type="button" class="thumb" data-lb="' + esc(mediaUrl(p)) + '" data-cap="' + esc(cap) + '"><img loading="lazy" src="' +
+        esc(mediaUrl(p)) + '" alt="' + esc(p.chapter) + '"></button><div class="pg-who">' + esc(p.name) + "</div><div>" + esc(p.chapter) + "</div>" +
+        ownerX("page", p.id) + "</li>";
+    }).join("");
+  }
   function renderGallery() {
     var wall = $("gWall");
     if (!state.gallery.length) { wall.innerHTML = '<div class="g-empty">No photos yet — yours could be the first. · 첫 사진을 올려 주세요!</div>'; return; }
@@ -224,7 +240,8 @@
       var r = await Promise.all([
         sb.from("osd_recordings").select("size").eq("removed", false).not("path", "is", null),
         sb.from("osd_gallery").select("size").eq("removed", false).not("path", "is", null),
-        sb.from("osd_verses").select("size").eq("removed", false).not("path", "is", null)
+        sb.from("osd_verses").select("size").eq("removed", false).not("path", "is", null),
+        sb.from("osd_pages").select("size").eq("removed", false).not("path", "is", null)
       ]);
       var total = 0, files = 0;
       r.forEach(function (x) { (x.data || []).forEach(function (row) { total += Number(row.size) || 0; files++; }); });
@@ -342,20 +359,38 @@
     if (res.error && res.error.code !== "23505") throw res.error;
     return !res.error; // false = already checked in today
   }
-  $("checkinBtn").addEventListener("click", async function () {
-    var msg = $("checkinMsg"), name = $("checkinName").value;
-    if (needDb(msg)) return;
-    if (!name) { msg.textContent = "Choose your name first. Not on the list? Join above. · 이름을 먼저 골라 주세요."; return; }
-    this.disabled = true; msg.textContent = "Saving…";
-    try {
-      store("osd_name", name);
-      var fresh = await checkIn(name);
-      msg.textContent = fresh ? "Step logged — well done, " + name + "! · 오늘 한 걸음 완료!" : "You already checked in today. See you tomorrow! · 오늘은 이미 체크인했어요.";
-      await refresh();
-    } catch (e) { msg.textContent = friendlyError(e); }
-    finally { this.disabled = false; }
+  // A step is logged only by uploading a recording (decided Dec 5, 2026).
+  // This button just takes the member to the upload form with their name picked.
+  $("checkinBtn").addEventListener("click", function () {
+    var name = $("checkinName").value;
+    if (name) { store("osd_name", name); $("recName").value = name; }
+    $("checkinMsg").textContent = "";
+    var target = $("listen");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { try { $("recChapter").focus({ preventScroll: true }); } catch (e) {} }, 600);
   });
   $("moreBtn").addEventListener("click", function () { recShown += 10; renderRecordings(); });
+
+  /* ---------- photo check-in: "reading along" (not a challenge step) ---------- */
+  $("pgBtn").addEventListener("click", async function () {
+    var msg = $("pgMsg"), name = $("checkinName").value, chapter = $("pgChapter").value.trim(), file = $("pgFile").files[0];
+    if (needDb(msg)) return;
+    if (!name) { msg.textContent = "Choose your name above first. Not on the list? Join the walk. · 위에서 이름을 골라 주세요."; return; }
+    if (!chapter) { msg.textContent = "Type the chapter you read (e.g. Ruth 2). · 읽은 장을 적어 주세요."; return; }
+    if (!file) { msg.textContent = "Choose a photo of the page first. · 사진을 골라 주세요."; return; }
+    var btn = this; btn.disabled = true; msg.textContent = "Uploading… · 올리는 중…";
+    try {
+      var img = await shrinkImage(file), day = todayKey(), path = "pages/" + day + "/" + uid() + "." + img.ext;
+      await uploadWithProgress(path, img.blob, img.type);
+      var res = await sb.from("osd_pages").insert({ name: name, chapter: chapter, day: day, path: path, size: img.blob.size });
+      if (res.error) throw res.error;
+      store("osd_name", name);
+      msg.textContent = "Thanks, " + name + "! You're reading along today 📖 (upload a recording to count it as a challenge step). · 함께 읽기 완료! (챌린지 인정은 녹음으로)";
+      $("pgChapter").value = ""; $("pgFile").value = ""; $("pgFileName").textContent = "No photo chosen"; $("pgPreview").hidden = true;
+      await refresh();
+    } catch (e) { console.error(e); msg.textContent = friendlyError(e); }
+    finally { btn.disabled = false; }
+  });
 
   /* ---------- uploads ---------- */
   function uploadWithProgress(path, blob, contentType, onProgress) {
@@ -410,6 +445,7 @@
   previewFile("recFile", "recFileName");
   previewFile("gFile", "gFileName", "gPreview");
   previewFile("verseFile", "verseFileName", "versePreview");
+  previewFile("pgFile", "pgFileName", "pgPreview");
 
   $("uploadBtn").addEventListener("click", async function () {
     var msg = $("recMsg"), name = $("recName").value, chapter = $("recChapter").value.trim(), file = $("recFile").files[0];
@@ -490,10 +526,10 @@
   /* ---------- owner: 7-day cleanup ---------- */
   async function cleanupOld() {
     var cut = cutoffKey(), cleared = 0;
-    var tables = ["osd_recordings", "osd_gallery", "osd_verses"];
+    var tables = ["osd_recordings", "osd_gallery", "osd_verses", "osd_pages"];
     for (var i = 0; i < tables.length; i++) {
       try {
-        var res = await sb.from(tables[i]).select("id,path,url").eq("removed", false).lt("day", cut).limit(500);
+        var res = await sb.from(tables[i]).select(tables[i] === "osd_pages" ? "id,path" : "id,path,url").eq("removed", false).lt("day", cut).limit(500);
         var rows = (res.data || []).filter(function (r) { return r.path || r.url; });
         if (!rows.length) continue;
         var paths = rows.filter(function (r) { return r.path; }).map(function (r) { return r.path; });
@@ -511,10 +547,10 @@
     var b = e.target.closest(".owner-x[data-kind]");
     if (!b || !state.owner) return;
     var kind = b.getAttribute("data-kind"), id = +b.getAttribute("data-id");
-    var table = kind === "rec" ? "osd_recordings" : kind === "gal" ? "osd_gallery" : "osd_verses";
-    var list = kind === "rec" ? state.recordings : kind === "gal" ? state.gallery : state.verses;
+    var table = kind === "rec" ? "osd_recordings" : kind === "gal" ? "osd_gallery" : kind === "page" ? "osd_pages" : "osd_verses";
+    var list = kind === "rec" ? state.recordings : kind === "gal" ? state.gallery : kind === "page" ? (state.pages || []) : state.verses;
     var row = list.filter(function (r) { return r.id === id; })[0];
-    if (!row || !confirm("Remove this " + (kind === "rec" ? "recording" : kind === "gal" ? "photo" : "verse") + "?")) return;
+    if (!row || !confirm("Remove this " + (kind === "rec" ? "recording" : kind === "gal" || kind === "page" ? "photo" : "verse") + "?")) return;
     try {
       if (row.path) await sb.storage.from(C.BUCKET).remove([row.path]);
       var res = kind === "verse" ? await sb.from(table).delete().eq("id", id) : await sb.from(table).update({ removed: true }).eq("id", id);
