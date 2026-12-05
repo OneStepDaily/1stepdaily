@@ -207,10 +207,23 @@
 
         <div class="checkin-card">
           <h3>Took your step today? · 오늘 읽었나요?</h3>
+          <p class="form-msg" style="margin-top:0"><strong>Recording</strong> = a challenge step ✓. <strong>Page photo</strong> = “reading along” 📖 (not counted for the challenge). · <span lang="ko">녹음 = 챌린지 한 걸음 인정, 페이지 사진 = 함께 읽기 표시(챌린지 미인정)</span></p>
           <select id="checkinName" aria-label="Your name"><option value="">Choose your name · 이름 선택</option></select>
-          <button type="button" class="checkin-btn" id="checkinBtn">I took my step today ✓</button>
+          <button type="button" class="checkin-btn" id="checkinBtn">🎙 Upload today's recording ↓ · 녹음 올리기</button>
           <p class="form-msg" id="checkinMsg" aria-live="polite"></p>
-          <p class="form-msg" style="font-size:.8rem">Uploading a recording below checks you in automatically. · 녹음을 올리면 자동으로 체크인돼요.</p>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.18)">
+            <label for="pgChapter" style="display:block;font-size:.85rem;margin-bottom:6px">📖 Or check in with a photo of the page you read · 읽은 페이지 사진으로 체크인</label>
+            <input type="text" id="pgChapter" placeholder="Chapter you read (e.g. Ruth 2) · 읽은 장" maxlength="40">
+            <label class="file-pick" for="pgFile" style="margin-top:10px!important">
+              <span class="file-btn">Choose photo · 사진 고르기</span>
+              <span class="file-name" id="pgFileName" style="color:#C9D2D9">No photo chosen</span>
+            </label>
+            <input type="file" id="pgFile" accept="image/*" hidden>
+            <img id="pgPreview" alt="" hidden style="max-width:120px;margin-top:10px;border-radius:6px">
+            <button type="button" class="checkin-btn" id="pgBtn">Check in with photo · 사진으로 체크인</button>
+            <p class="form-msg" id="pgMsg" aria-live="polite"></p>
+            <ul id="pgFeed" class="pg-feed" style="list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px"></ul>
+          </div>
         </div>
       </div>
 
@@ -336,7 +349,7 @@
     <div class="steps">
       <div class="step-card"><div class="step-num">01</div><h3>Join the group</h3><p>Add your name above. No account, no app — just you and your Bible. · <span lang="ko">이름만 적으면 끝!</span></p></div>
       <div class="step-card"><div class="step-num">02</div><h3>Read one chapter aloud</h3><p>Follow the 125-day plan and record yourself reading today's chapter. · <span lang="ko">오늘의 한 장을 소리 내어 읽고 녹음해요.</span></p></div>
-      <div class="step-card"><div class="step-num">03</div><h3>Upload &amp; check in</h3><p>Upload your recording — that logs your step. Or just tap "I took my step today". · <span lang="ko">녹음을 올리면 체크인 완료!</span></p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Upload &amp; check in</h3><p>Upload your recording — that logs your challenge step. Or share a photo of the page you read to show you're reading along. · <span lang="ko">녹음을 올리면 챌린지 한 걸음! 읽은 페이지 사진은 함께 읽기 표시.</span></p></div>
     </div>
     <div class="guide-video" id="guide">
       <style>
