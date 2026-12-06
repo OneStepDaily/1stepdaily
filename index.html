@@ -166,7 +166,8 @@
         <form id="joinForm" autocomplete="on">
           <input type="text" id="nameInput" name="name" placeholder="Your name · 이름" required maxlength="40" autocomplete="given-name">
           <input type="text" id="noteInput" placeholder="What are you reading right now? (optional)" maxlength="80">
-          <input type="email" id="emailInput" placeholder="Email for updates (optional)" maxlength="80" autocomplete="email">
+          <input type="email" id="emailInput" placeholder="Email (required) · 이메일 (필수)" maxlength="80" autocomplete="email" required>
+          <p class="form-msg" style="margin:4px 0 0;font-size:.78rem">Only the organizer sees your email. · 이메일은 운영자만 볼 수 있어요.</p>
           <select id="planInput" aria-label="Reading log">
             <option value="official">Official 125-day log · 공식 읽기표</option>
             <option value="own">My own log · 나만의 읽기표</option>
