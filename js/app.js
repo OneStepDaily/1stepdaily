@@ -325,8 +325,10 @@
     e.preventDefault();
     var name = $("nameInput").value.trim().replace(/\s+/g, " ");
     if (!name) { $("formMsg").textContent = "Please type your name. · 이름을 적어 주세요."; return; }
+    var email = $("emailInput").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("formMsg").textContent = "Please type your email (only the organizer sees it). · 이메일을 적어 주세요 (운영자만 볼 수 있어요)."; $("emailInput").focus(); return; }
     var ok = await addMember({
-      name: name, note: $("noteInput").value.trim() || null, email: $("emailInput").value.trim() || null, plan: $("planInput").value
+      name: name, note: $("noteInput").value.trim() || null, email: email, plan: $("planInput").value
     }, $("formMsg"), this.querySelector("button"));
     if (ok) this.reset();
   });
